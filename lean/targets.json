@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-231045-2471-CommonLogarithmicExponentForPowerfulNumbers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ca9946f64fff8638ba308213232d96c4c5314b0e1222f3dfb04ea7da95e4fbab",
+      "source": {
+        "revision": "805fd21c13d501aa871aac8ca53bd276dc75e688",
+        "path": "README.md",
+        "sha256": "81f0d10435130e535ff9f518a1715510d520e96d44580624c6295177b8bbdfcc",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 35, opening paragraph on the number of powerful integers between successive squares, the sentence beginning “I suspect that there is an”.",
+        "prior_credit": "Paul Erdős proposed the paired growth bounds. Peter Shiu proved the fixed-layer density results. Jean-Marie De Koninck and Florian Luca, with Igor E. Shparlinski in later work, established early lower bounds. Marc Munsch, Igor E. Shparlinski and Kam Hung Yau improved the lower bound using an idea of Valentin Blomer. Scott D. Hughes recorded and formalized a further lower bound. The forum contributor rickyc gave a sharper square-case lower bound. Shusei Narumi and Yohei Tachiya proved a strict lower bound of the same scale and a quantitative frequency estimate for every fixed power. The Formal Conjectures authors stated the conjecture using a half-open interval."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let\n\n$$\nh(n)=\\#\\{m\\in\\mathcal{P}: n^2<m<(n+1)^2\\}.\n$$\n\nDoes there exist a real constant $c>0$ such that for every $\\varepsilon>0$ both conditions hold?\n\nFor all sufficiently large $n$,\n\n$$\nh(n)<(\\log n)^{c+\\varepsilon}.\n$$\n\nFor infinitely many positive integers $n$,\n\n$$\nh(n)>(\\log n)^{c-\\varepsilon}.\n$$",
+          "title": "A Common Logarithmic Exponent for Powerful Numbers between Consecutive Squares (Erdős Problem 942)",
+          "value": "A proof would show that a single positive logarithmic exponent describes the largest counts up to arbitrarily small changes in that exponent. A disproof would rule out every such exponent."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令\n\n$$\nh(n)=\\#\\{m\\in\\mathcal{P}: n^2<m<(n+1)^2\\}.\n$$\n\n是否存在实常数 $c>0$，使每个 $\\varepsilon>0$ 都满足以下两个条件？\n\n对所有充分大的 $n$，\n\n$$\nh(n)<(\\log n)^{c+\\varepsilon}.\n$$\n\n对无穷多个正整数 $n$，\n\n$$\nh(n)>(\\log n)^{c-\\varepsilon}.\n$$",
+          "title": "相邻平方数之间的强幂数个数能否用同一对数指数刻画（Erdős 第 942 题）",
+          "value": "证明成立即可用同一正对数指数刻画计数的极大增长阶，并容许指数有任意小的误差。否证成立则排除所有这样的指数。"
+        }
+      }
+    }
+  }
 }
