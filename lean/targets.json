@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ca9946f64fff8638ba308213232d96c4c5314b0e1222f3dfb04ea7da95e4fbab",
-      "source": {
-        "revision": "7782729d895204d1576b2874bb85a7af0cf354d7",
-        "path": "README.md",
-        "sha256": "dfb20b873f45433b2aeab9db566466e3fdf5dcbf9378b000222f8bfbed87d1c4",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 35, opening paragraph on the number of powerful integers between successive squares, the sentence beginning “I suspect that there is an”.",
-        "prior_credit": "Paul Erdős proposed the paired growth bounds. Peter Shiu proved the fixed-layer density results. Jean-Marie De Koninck and Florian Luca, with Igor E. Shparlinski in later work, established early lower bounds. Marc Munsch, Igor E. Shparlinski and Kam Hung Yau improved the lower bound using an idea of Valentin Blomer. Scott D. Hughes recorded and formalized a further lower bound. The forum contributor rickyc gave a sharper square-case lower bound. Shusei Narumi and Yohei Tachiya proved a strict lower bound of the same scale and a quantitative frequency estimate for every fixed power. The Formal Conjectures authors stated the conjecture using a half-open interval."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $n$, let\n\n$$\nh(n)=\\#\\{m\\in\\mathcal{P}: n^2<m<(n+1)^2\\}.\n$$\n\nDoes there exist a real constant $c>0$ such that for every $\\varepsilon>0$ both conditions hold?\n\nFor all sufficiently large $n$,\n\n$$\nh(n)<(\\log n)^{c+\\varepsilon}.\n$$\n\nFor infinitely many positive integers $n$,\n\n$$\nh(n)>(\\log n)^{c-\\varepsilon}.\n$$",
@@ -35,7 +23,43 @@
           "title": "相邻平方数之间的强幂数个数能否用同一对数指数刻画（Erdős 第 942 题）",
           "value": "证明成立即可用同一正对数指数刻画计数的极大增长阶，并容许指数有任意小的误差。否证成立则排除所有这样的指数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "原刊两端均开。Lean 可接收 n=0，但两个渐近条件均可删去 n=0、1、2 的有限前缀。n≥3 保证 log n>1。",
+        "correspondence": {
+          "conclusion": "对每个 ε>0，最终严格小于 (log n)^(c+ε)，且无穷多次严格大于 (log n)^(c−ε)。",
+          "correspondence": "冻结稿第 5–23、31、49–67、71 行与 Target.lean 第 4–12 行逐项对应。将最终界写成自然数阈值，将无穷多次写成阈值以上总有见证。",
+          "definitions": "印刷页 31 的 r-powerful 定义取 r=2。印刷页 35 规定 h(n) 为开区间计数，冻结 Lean 以强幂数谓词和有限子类型的势表示。",
+          "hypotheses": "n 是正整数，c 和 ε 是实数。对所有 ε>0 使用同一个 c。任一原刊可行指数必大于零，因为已知无穷多次达到至少 c₀ log n/log log n。",
+          "reviewer": "site-review-h7RmkBlBCE4yfL-O44zVFbsEruegJMEDuWXBNBdOF-g",
+          "scope": "审查限于印刷页 35 的共同指数猜想。较一般的增长估计提问尚无指定比较函数、误差或所求精度，缺少单独验收规格。",
+          "source_statement": "Paul Erdős，Problems and results on number theoretic properties of consecutive integers and related questions（1976），印刷页 35 关于相邻平方的一段，定位原句 “I suspect that there is an α”。"
+        },
+        "dependencies": "审查依据 Er76d 原页、固定索引和 Lean 源码、Narumi–Tachiya v1 第 2–3 页及同版管理详情。KaTeX 0.19.1 验证两语渲染。Lean 编译与内核验收由正式题仓 CI 承担。",
+        "domains": "计数输入和被计对象为自然数。开区间自动保证被计对象为正。计数值嵌入实数后，以自然对数为底做实幂比较。",
+        "evidence": {
+          "audit_sha256": "291edfa14aa31a1ce1a6567cdc6811c880ea16d9a7f5006dfcb8a5513d0b9350",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bd6fcc91540d5eac6f2d480fbb5cccc27a801d9927d3ff9d9c030491166c0bd6"
+        },
+        "nonvacuity": "一个指数须同时控制全部正实误差。最终界约束整条尾部，下界要求无界多个见证。已发表下界给出 c≥1 的必要条件，极值指数的有限性仍是猜想。",
+        "preparer": "site-publication-7782729d895204d1576b2874bb85a7af0cf354d7",
+        "reviewer": "site-review-h7RmkBlBCE4yfL-O44zVFbsEruegJMEDuWXBNBdOF-g",
+        "source_sha256": "dfb20b873f45433b2aeab9db566466e3fdf5dcbf9378b000222f8bfbed87d1c4",
+        "target_digest": "ca9946f64fff8638ba308213232d96c4c5314b0e1222f3dfb04ea7da95e4fbab"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 35, opening paragraph on the number of powerful integers between successive squares, the sentence beginning “I suspect that there is an”.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős proposed the paired growth bounds. Peter Shiu proved the fixed-layer density results. Jean-Marie De Koninck and Florian Luca, with Igor E. Shparlinski in later work, established early lower bounds. Marc Munsch, Igor E. Shparlinski and Kam Hung Yau improved the lower bound using an idea of Valentin Blomer. Scott D. Hughes recorded and formalized a further lower bound. The forum contributor rickyc gave a sharper square-case lower bound. Shusei Narumi and Yohei Tachiya proved a strict lower bound of the same scale and a quantitative frequency estimate for every fixed power. The Formal Conjectures authors stated the conjecture using a half-open interval.",
+        "revision": "7782729d895204d1576b2874bb85a7af0cf354d7",
+        "sha256": "dfb20b873f45433b2aeab9db566466e3fdf5dcbf9378b000222f8bfbed87d1c4"
+      },
+      "state": "ready",
+      "target_digest": "ca9946f64fff8638ba308213232d96c4c5314b0e1222f3dfb04ea7da95e4fbab"
     }
   }
 }
