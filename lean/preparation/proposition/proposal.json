@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathcal{P}$ be the set of positive integers $m$ such that $p^2\\mid m$ whenever $p$ is prime and $p\\mid m$. Its elements are called powerful numbers (squarefull numbers). Here $\\log$ denotes the natural logarithm.",
+      "id": "powerful-number-definition",
+      "lean_fragment": "let powerful : ℕ → Prop :=\n  fun m => 0 < m ∧ ∀ p : ℕ, Nat.Prime p → p ∣ m → p ^ 2 ∣ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let\n\n$$\nh(n)=\\#\\{m\\in\\mathcal{P}: n^2<m<(n+1)^2\\}.\n$$",
+      "id": "strict-open-interval-count",
+      "lean_fragment": "let count : ℕ → ℕ := fun n =>\n  Nat.card {m : ℕ // n ^ 2 < m ∧ m < (n + 1) ^ 2 ∧ powerful m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a real constant $c>0$ such that for every $\\varepsilon>0$ both conditions hold?",
+      "id": "common-exponent-and-error",
+      "lean_fragment": "∃ c : ℝ, 0 < c ∧ ∀ ε : ℝ, 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all sufficiently large $n$,\n\n$$\nh(n)<(\\log n)^{c+\\varepsilon}.\n$$",
+      "id": "eventual-strict-upper-bound",
+      "lean_fragment": "  (∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    (count n : ℝ) < Real.rpow (Real.log (n : ℝ)) (c + ε)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For infinitely many positive integers $n$,\n\n$$\nh(n)>(\\log n)^{c-\\varepsilon}.\n$$",
+      "id": "infinitely-often-strict-lower-bound",
+      "lean_fragment": "  (∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧\n    Real.rpow (Real.log (n : ℝ)) (c - ε) < (count n : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7782729d895204d1576b2874bb85a7af0cf354d7",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target counts powerful numbers strictly between the squares and represents both growth bounds with one positive real exponent and arbitrary positive error.",
+      "credit": "Paul Erdős proposed the two-sided bounds on printed page 35 of his 1976 paper. Peter Shiu proved the fixed-count density results. De Koninck, Luca, Shparlinski, Munsch, Yau, Hughes, rickyc, and Narumi and Tachiya contributed successive lower-bound results.",
+      "motivation": "The count of powerful numbers in an open interval between consecutive squares can be arbitrarily large. Erdős asked whether the largest counts have a single logarithmic exponent.",
+      "statement": "For each positive integer $n$, let\n\n$$\nh(n)=\\#\\{m\\in\\mathcal{P}: n^2<m<(n+1)^2\\}.\n$$\n\nDoes there exist a real constant $c>0$ such that for every $\\varepsilon>0$ both conditions hold?\n\nFor all sufficiently large $n$,\n\n$$\nh(n)<(\\log n)^{c+\\varepsilon}.\n$$\n\nFor infinitely many positive integers $n$,\n\n$$\nh(n)>(\\log n)^{c-\\varepsilon}.\n$$",
+      "title": "A Common Logarithmic Exponent for Powerful Numbers between Consecutive Squares (Erdős Problem 942)"
+    },
+    "zh": {
+      "contribution": "Lean 目标只计入严格位于相邻平方之间的强幂数，以同一个正实指数和任意正误差表达两条增长界。",
+      "credit": "Paul Erdős 在 1976 年论文印刷页 35 提出双侧界。Peter Shiu 证明固定计数的密度结果。De Koninck、Luca、Shparlinski、Munsch、Yau、Hughes、rickyc 及 Narumi、Tachiya 先后给出下界结果。",
+      "motivation": "相邻平方数之间的开区间内，强幂数计数可以任意大。Erdős 问这些计数的极大增长能否用同一个对数指数刻画。",
+      "statement": "对每个正整数 $n$，令\n\n$$\nh(n)=\\#\\{m\\in\\mathcal{P}: n^2<m<(n+1)^2\\}.\n$$\n\n是否存在实常数 $c>0$，使每个 $\\varepsilon>0$ 都满足以下两个条件？\n\n对所有充分大的 $n$，\n\n$$\nh(n)<(\\log n)^{c+\\varepsilon}.\n$$\n\n对无穷多个正整数 $n$，\n\n$$\nh(n)>(\\log n)^{c-\\varepsilon}.\n$$",
+      "title": "相邻平方数之间的强幂数个数能否用同一对数指数刻画（Erdős 第 942 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-231045-2471-CommonLogarithmicExponentForPowerfulNumbers",
+  "review_scope": {
+    "boundary_cases": "原刊两端均开。Lean 可接收 n=0，但两个渐近条件均可删去 n=0、1、2 的有限前缀。n≥3 保证 log n>1。",
+    "correspondence": {
+      "conclusion": "对每个 ε>0，最终严格小于 (log n)^(c+ε)，且无穷多次严格大于 (log n)^(c−ε)。",
+      "correspondence": "冻结稿第 5–23、31、49–67、71 行与 Target.lean 第 4–12 行逐项对应。将最终界写成自然数阈值，将无穷多次写成阈值以上总有见证。",
+      "definitions": "印刷页 31 的 r-powerful 定义取 r=2。印刷页 35 规定 h(n) 为开区间计数，冻结 Lean 以强幂数谓词和有限子类型的势表示。",
+      "hypotheses": "n 是正整数，c 和 ε 是实数。对所有 ε>0 使用同一个 c。任一原刊可行指数必大于零，因为已知无穷多次达到至少 c₀ log n/log log n。",
+      "reviewer": "site-review-h7RmkBlBCE4yfL-O44zVFbsEruegJMEDuWXBNBdOF-g",
+      "scope": "审查限于印刷页 35 的共同指数猜想。较一般的增长估计提问尚无指定比较函数、误差或所求精度，缺少单独验收规格。",
+      "source_statement": "Paul Erdős，Problems and results on number theoretic properties of consecutive integers and related questions（1976），印刷页 35 关于相邻平方的一段，定位原句 “I suspect that there is an α”。"
+    },
+    "dependencies": "审查依据 Er76d 原页、固定索引和 Lean 源码、Narumi–Tachiya v1 第 2–3 页及同版管理详情。KaTeX 0.19.1 验证两语渲染。Lean 编译与内核验收由正式题仓 CI 承担。",
+    "domains": "计数输入和被计对象为自然数。开区间自动保证被计对象为正。计数值嵌入实数后，以自然对数为底做实幂比较。",
+    "nonvacuity": "一个指数须同时控制全部正实误差。最终界约束整条尾部，下界要求无界多个见证。已发表下界给出 c≥1 的必要条件，极值指数的有限性仍是猜想。",
+    "preparer": "site-publication-7782729d895204d1576b2874bb85a7af0cf354d7",
+    "reviewer": "site-review-h7RmkBlBCE4yfL-O44zVFbsEruegJMEDuWXBNBdOF-g",
+    "source_sha256": "dfb20b873f45433b2aeab9db566466e3fdf5dcbf9378b000222f8bfbed87d1c4",
+    "target_digest": "ca9946f64fff8638ba308213232d96c4c5314b0e1222f3dfb04ea7da95e4fbab"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 35, opening paragraph on the number of powerful integers between successive squares, the sentence beginning “I suspect that there is an”.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős proposed the paired growth bounds. Peter Shiu proved the fixed-layer density results. Jean-Marie De Koninck and Florian Luca, with Igor E. Shparlinski in later work, established early lower bounds. Marc Munsch, Igor E. Shparlinski and Kam Hung Yau improved the lower bound using an idea of Valentin Blomer. Scott D. Hughes recorded and formalized a further lower bound. The forum contributor rickyc gave a sharper square-case lower bound. Shusei Narumi and Yohei Tachiya proved a strict lower bound of the same scale and a quantitative frequency estimate for every fixed power. The Formal Conjectures authors stated the conjecture using a half-open interval.",
+    "revision": "7782729d895204d1576b2874bb85a7af0cf354d7",
+    "sha256": "dfb20b873f45433b2aeab9db566466e3fdf5dcbf9378b000222f8bfbed87d1c4"
+  },
+  "source_digest": "dfb20b873f45433b2aeab9db566466e3fdf5dcbf9378b000222f8bfbed87d1c4",
+  "sources": {
+    "README.md": {
+      "sha256": "dfb20b873f45433b2aeab9db566466e3fdf5dcbf9378b000222f8bfbed87d1c4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet powerful : ℕ → Prop :=\n  fun m => 0 < m ∧ ∀ p : ℕ, Nat.Prime p → p ∣ m → p ^ 2 ∣ m\nlet count : ℕ → ℕ := fun n =>\n  Nat.card {m : ℕ // n ^ 2 < m ∧ m < (n + 1) ^ 2 ∧ powerful m}\n∃ c : ℝ, 0 < c ∧ ∀ ε : ℝ, 0 < ε →\n  (∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n    (count n : ℝ) < Real.rpow (Real.log (n : ℝ)) (c + ε)) ∧\n  (∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧\n    Real.rpow (Real.log (n : ℝ)) (c - ε) < (count n : ℝ))\n)\n",
+    "state": "preparing",
+    "target_digest": "ca9946f64fff8638ba308213232d96c4c5314b0e1222f3dfb04ea7da95e4fbab"
+  },
+  "target_id": "proposition"
+}

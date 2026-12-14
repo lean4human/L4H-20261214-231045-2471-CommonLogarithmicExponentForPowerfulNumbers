@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "1 的素数整除条件为空，故属于集合。0 由正性排除，且任何计数区间内的 m 都已经为正。",
+      "clause": "powerful-number-definition",
+      "conclusion": "强幂数与平方满数在这里同指满足该整除条件的正整数，英稿第 31 行与中稿第 71 行给出同一集合。",
+      "definitions": "印刷页 31 以每个素因子的指数至少为 2 特化出强幂数，等价于对每个素数 p 的整除蕴含。",
+      "dependencies": "语义比对使用 Nat.Prime 与自然数整除的通常含义，并对照 Er76d 印刷页 31 的 r-powerful 定义。",
+      "hypotheses": "冻结 Lean 第 4–5 行明确要求 0 < m，并只在 Nat.Prime p 与 p ∣ m 均成立时要求平方整除。",
+      "nonvacuity": "每个正平方都满足该定义。8 也满足，且作为非平方数实际计入 n=2 的开放区间。",
+      "quantifiers": "固定任一正整数 m，量化每一个整除 m 的素数 p，并要求同一个 p 的平方整除 m。",
+      "scope_and_credit": "本条核对 Er76d 所用的二阶满数定义。高阶满数定义只用于理解后续文献结果的覆盖范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "开区间排除两个平方。n=1 时原刊计数为零，n=2 时 8 为唯一成员，半开索引在两处各多计 1。",
+      "clause": "strict-open-interval-count",
+      "conclusion": "英稿第 5–9 行与中稿第 49–53 行保留同一集合的势。实数比较时才将自然数计数嵌入实数。",
+      "definitions": "印刷页 35 定义 h(n) 为开区间内的强幂数个数。Lean 第 6–7 行以有限子类型的 Nat.card 表示。",
+      "dependencies": "Er76d 印刷页 35 给出两个圆括号。固定 Formal Conjectures 第 32–35 行的 Finset.Ico 则计入左端。",
+      "hypotheses": "区间条件为 n² < m 且 m < (n+1)²，共用同一个整数 n。有限性来自右端点给出的显式上界。",
+      "nonvacuity": "相邻平方之间有 2n 个候选整数，强幂数过滤与实际输入相关。Lean 总定义于自然数，n=0 的开区间为空。",
+      "quantifiers": "对每个正整数 n，计数遍历每个自然数 m，两个端点比较与强幂数条件必须同时成立。",
+      "scope_and_credit": "原计数以 Paul Erdős 的开区间为准。Erdős Problems 第 942 题和固定 Formal Conjectures 的左闭版本对正整数 n 多一。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许 ε≥c，下侧指数可为零或负数。在 n≥3 的尾部对数底数大于 1，增大误差只会放宽两侧条件。",
+      "clause": "common-exponent-and-error",
+      "conclusion": "原刊任何可行 α 都至少为 1，故加入正性与原刊等价。冻结英稿第 11 行和中稿第 55 行均把同一个 c 放在误差量词之外。",
+      "definitions": "印刷页 35 的 α 是两侧指数的共同中心。冻结 Lean 第 8 行使用实数并给出 0 < c 和 0 < ε。",
+      "dependencies": "正性推导依赖开放区间下界与 log log n=o((log n)^d) 对任意 d>0 成立。只需这一单侧结果。",
+      "hypotheses": "原刊未明写 α>0。Narumi–Tachiya v1 推论 1 给出开区间无穷多次 h(n)>(1/3)·log n/log log n。若 α<1，取 0<ε<1−α 即与最终上界矛盾。",
+      "nonvacuity": "指数需在看到任一 ε 之前确定，且可取的误差包括任意接近零的正实数，故不能按误差分别选指数。",
+      "quantifiers": "先存在一个实数 c，再对每个正实误差 ε 要求上界与下界的合取，两侧共用 c 与当前 ε。",
+      "scope_and_credit": "共同指数猜想归 Paul Erdős。Narumi–Tachiya 的下界说明正性可推出，并给出 c≥1 的必要条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 和 n=1 的对数约定不进入最终比较，因为阈值可以提高。换用任一固定大于 1 的对数底时，常数因子可由指数余量吸收。",
+      "clause": "eventual-strict-upper-bound",
+      "conclusion": "原刊的 n>n₀(ε) 可取 N=n₀(ε)+1 对齐 Lean 的 N≤n，反向取 n₀=N 亦保留最终性质。严格小于号逐字保留。",
+      "definitions": "冻结 Lean 第 9–10 行将计数嵌入实数，并对 Real.log (n : ℝ) 使用实指数 c+ε。",
+      "dependencies": "语义依赖自然数阈值与原刊的充分大措辞，以及尾部正底数下实幂对指数的严格单调性。",
+      "hypotheses": "比较使用第 6–7 行的同一个开区间计数。可提高阈值令 n≥3，此时自然对数底数大于 1。",
+      "nonvacuity": "一个见证阈值覆盖整条自然数尾部，尾部含无穷多个 n，且一个反复出现的超界子列可否证该 ε 的要求。",
+      "quantifiers": "每个 ε>0 可以各自选择一个自然数阈值 N。阈值选定后，所有 n≥N 都必须满足同一个上界。",
+      "scope_and_credit": "本条对应 Er76d 印刷页 35 的 h(n)<(log n)^(α+ε)。所列文献中的下界只约束可能的 c。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "从无界见证可丢掉任何有限前缀。n=0 或 n=1 的数值对无穷多次条件没有影响。",
+      "clause": "infinitely-often-strict-lower-bound",
+      "conclusion": "原刊严格大于与冻结 Lean 将同一不等式写为 Real.rpow … < (count n : ℝ) 等价，两份译文均显示严格大于号。",
+      "definitions": "冻结 Lean 第 11–12 行以任意阈值以上有见证表示自然数集合无界，等价于发生无穷多次。",
+      "dependencies": "用自然数的有限集合有界和有界集合有限两个方向。Narumi–Tachiya v1 推论 1 确认已知下界的实际开区间范围。",
+      "hypotheses": "下侧沿用同一个正实 c、开区间计数和实对数。对数底数可限制在 n≥3，指数 c−ε 可为负。",
+      "nonvacuity": "任意阈值可超过所有已列举的见证，因此一个有限区间中的任意多例都无法满足此量词。",
+      "quantifiers": "固定任意 ε>0 后，每给一个自然数阈值 N 都要求存在一个 n≥N 达到严格下界，见证可依赖 ε 与 N。",
+      "scope_and_credit": "本条对应 Er76d 印刷页 35 的第二个严格不等式。Hughes 与 Narumi–Tachiya 的固定结果均为单侧背景。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bd6fcc91540d5eac6f2d480fbb5cccc27a801d9927d3ff9d9c030491166c0bd6",
+  "repository": "lean4human/L4H-20261214-231045-2471-CommonLogarithmicExponentForPowerfulNumbers",
+  "reviewer_operation": "site-review-h7RmkBlBCE4yfL-O44zVFbsEruegJMEDuWXBNBdOF-g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Er76d 印刷页 31 给出强幂数定义，印刷页 35 以 “Denote by h(n)” 开段并给出开区间，在 “I suspect that there is an α” 一句给出同一指数及两条严格界。英中冻结稿的全部条件由 Target.lean 第 4–12 行表达。原刊未明写 α>0，但 Narumi–Tachiya v1 推论 1 给出二阶开区间无穷多次的对数级下界，直接推出任一可行 α≥1。因此证明或否证冻结命题都回答该明确猜想。上一句只问增长能有多快，缺少能判断答案是否完整的具体规格。原刊同时提到的无界性和固定计数密度另有范围。",
+  "source_digest": "dfb20b873f45433b2aeab9db566466e3fdf5dcbf9378b000222f8bfbed87d1c4",
+  "target_id": "proposition"
+}
